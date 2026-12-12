@@ -24,6 +24,30 @@
           "value": "本猜想考察任意两个可比较置换之间，各长度的不同置换模式数是否总能先弱增至一个峰位，再弱减。"
         }
       },
+      "review": {
+        "boundary_cases": "Equal endpoints yield a singleton. For a positive-length upper endpoint, the rank-zero convention prepends one entry of size one to the sequence that starts at the one-letter permutation, whose first rank also has size one. An empty upper endpoint gives a singleton.",
+        "correspondence": {
+          "conclusion": "Each interval admits a peak between its endpoint lengths. Its rank sizes weakly increase through the peak and weakly decrease from the same peak to the upper endpoint.",
+          "correspondence": "Finite-index bijections encode the permutations, order embeddings encode occurrences, filtered finite cardinality encodes rank size, and the two bounded comparisons encode the two parts of the source chain.",
+          "definitions": "Use ordinary subsequence pattern containment and closed intervals. A rank size counts distinct intermediate permutations of one length. A cover changes length by one, making length an index shifted from the relative rank.",
+          "hypotheses": "All finite endpoint permutations are permitted, subject to pattern containment from the lower endpoint to the upper endpoint. Positions increase strictly and may have gaps.",
+          "reviewer": "site-review-odFBgVMdFnkZu41t3UF4T2dyL3Y3hd579xhi-Sapeb4",
+          "scope": "The target is the positive statement for all ordinary pattern intervals. The original upper-length computation and the adjacent literature on principal downsets, consecutive patterns and compositions have narrower mathematical scope.",
+          "source_statement": "The archived 2015 author manuscript, Section Nine, Conjecture Nine dot Four on page thirty, asserts rank-unimodality of every interval in the permutation pattern poset. Vatter restates it on page four of the second arXiv version."
+        },
+        "dependencies": "The proposition imports Mathlib and uses finite permutations, finite counting, order embeddings and classical decidability of containment. The literature cited in the review establishes provenance and related cases. Lean elaboration is pending on the server.",
+        "domains": "Both lengths are natural numbers. Each finite permutation is taken in standard form on its ordered index set. The integer peak in the prose is nonnegative by its length bounds.",
+        "evidence": {
+          "audit_sha256": "6e7c5c5317667a1a50f73851bd4b1c26efe1c6bb9a8e6a64cd081eb403ee4919",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4ebb81ac5d4095d5f1d98a8c78a6d9d684f32297f30cbbc732fe61a30e144fd7"
+        },
+        "nonvacuity": "Reflexive containment supplies equal endpoints, and every one-letter permutation lies below each positive-length permutation. A single occurrence of the lower pattern extends to all intermediate lengths by adding host positions.",
+        "preparer": "site-publication-414444e19ec61f2f874ef65511ba416c1ec045f7",
+        "reviewer": "site-review-odFBgVMdFnkZu41t3UF4T2dyL3Y3hd579xhi-Sapeb4",
+        "source_sha256": "2ad139a2e8827a7bf3f7b5e69342713c4832a3a97fcd12c7088e303222810aee",
+        "target_digest": "7052188d298e4626d1eb2b0db4e8925c205772d8a2cfa18848aea2ac4b9c3ccd"
+      },
       "source": {
         "authors": [
           "Peter R. W. McNamara",
@@ -35,7 +59,7 @@
         "revision": "414444e19ec61f2f874ef65511ba416c1ec045f7",
         "sha256": "2ad139a2e8827a7bf3f7b5e69342713c4832a3a97fcd12c7088e303222810aee"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7052188d298e4626d1eb2b0db4e8925c205772d8a2cfa18848aea2ac4b9c3ccd"
     }
   }
