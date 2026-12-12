@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-033653-6CD3-PermutationPatternIntervalsAreRankUnimodal",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For any two finite permutations $\\sigma$ and $\\pi$ with $\\sigma\\le\\pi$, let\n$$\na_k=\\#\\{\\tau\\in[\\sigma,\\pi]: |\\tau|=k\\},\n\\qquad |\\sigma|\\le k\\le |\\pi|.\n$$\nEach distinct permutation in the interval contributes once. The conjecture asserts that there is an integer $p$ with $|\\sigma|\\le p\\le |\\pi|$ such that\n$$\na_{|\\sigma|}\\le\\cdots\\le a_p\\ge\\cdots\\ge a_{|\\pi|}.\n$$",
+          "title": "McNamara and Steingrímsson’s rank-unimodality conjecture for permutation pattern intervals",
+          "value": "The conjecture asks whether the numbers of distinct intermediate permutation patterns, counted by length, always rise weakly to one peak and then fall weakly."
+        },
+        "zh": {
+          "statement": "任取满足 $\\sigma\\le\\pi$ 的有限置换 $\\sigma$ 与 $\\pi$，令\n$$\na_k=\\#\\{\\tau\\in[\\sigma,\\pi]: |\\tau|=k\\},\n\\qquad |\\sigma|\\le k\\le |\\pi|.\n$$\n区间中每个不同的置换只计一次。猜想断言存在整数 $p$，满足 $|\\sigma|\\le p\\le |\\pi|$，使得\n$$\na_{|\\sigma|}\\le\\cdots\\le a_p\\ge\\cdots\\ge a_{|\\pi|}.\n$$",
+          "title": "McNamara 与 Steingrímsson 的置换模式区间秩单峰猜想",
+          "value": "本猜想考察任意两个可比较置换之间，各长度的不同置换模式数是否总能先弱增至一个峰位，再弱减。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter R. W. McNamara",
+          "Einar Steingrímsson"
+        ],
+        "locator": "McNamara and Steingrímsson, Conjecture Nine dot Four. Vatter’s second version, page four, Conjecture Two dot Two.",
+        "path": "README.md",
+        "prior_credit": "McNamara and Steingrímsson posed the general interval conjecture. Vatter restated it and reports Elizalde and McNamara’s result for the consecutive pattern poset. Vatter uses Sagan’s componentwise-order theorem to prove rank-unimodality of principal downsets of monotone-part compositions in subword order and of the corresponding layered permutations. Vatter reports that Albert and Vatter checked the composition downset conjecture for all compositions of length at most thirty-four.",
+        "revision": "414444e19ec61f2f874ef65511ba416c1ec045f7",
+        "sha256": "2ad139a2e8827a7bf3f7b5e69342713c4832a3a97fcd12c7088e303222810aee"
+      },
+      "state": "preparing",
+      "target_digest": "7052188d298e4626d1eb2b0db4e8925c205772d8a2cfa18848aea2ac4b9c3ccd"
+    }
+  }
 }
