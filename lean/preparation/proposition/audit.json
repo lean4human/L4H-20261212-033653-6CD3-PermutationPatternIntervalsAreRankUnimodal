@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty domain has an empty position embedding and no pairs to test. A nonempty domain cannot embed into an empty host.",
+      "clause": "pattern-containment",
+      "conclusion": "The comparison equivalence at every pair expresses precisely that the chosen subsequence standardizes to the source permutation.",
+      "definitions": "A permutation is a bijection on the ordered finite index type. The order embedding chooses its positions in the host in increasing order, with gaps allowed.",
+      "dependencies": "Mathlib supplies finite ordered types, order embeddings and permutation bijections. The relative-order relation is defined directly in the target.",
+      "hypotheses": "The relative-order test uses strict comparisons because entries of a permutation are distinct. The order embedding also enforces distinct chosen positions.",
+      "nonvacuity": "Identity positions witness self-containment. In the original introduction the positions numbered one, three and five in 416325 give 462, an occurrence of 231.",
+      "quantifiers": "For each ordered pair of permutations, there must exist one position embedding that preserves relative comparisons for all pairs of source positions.",
+      "scope_and_credit": "This is ordinary pattern containment as defined in the original introduction and in Vatter’s first section, with the larger permutation furnishing the positions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal endpoints are allowed. Interchanging distinct comparable endpoints does not preserve the antecedent unless containment holds in that order.",
+      "clause": "every-closed-interval",
+      "conclusion": "Every comparable pair yields the obligation that its closed interval have a weakly unimodal rank sequence.",
+      "definitions": "An interval in the ordinary permutation poset is determined by a lower endpoint and an upper endpoint with the former contained in the latter.",
+      "dependencies": "The antecedent uses the local pattern relation. Its order and length meaning follows from the position embedding and requires no literature theorem.",
+      "hypotheses": "The antecedent asks the lower endpoint to occur in the upper endpoint. It entails the length bound by injectivity of the chosen positions.",
+      "nonvacuity": "The antecedent holds for every equal pair and for strictly comparable pairs such as the unique one-letter permutation below 12.",
+      "quantifiers": "The two lengths and the two endpoint permutations are universally quantified. The definition imposes an implication for every choice of endpoints.",
+      "scope_and_credit": "McNamara and Steingrímsson’s Conjecture Nine dot Four quantifies over all intervals. Vatter’s Conjecture Two dot Two restates this scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two endpoint counts are one. A position embedding between permutations of the same length is the identity on positions, so containment forces equality there.",
+      "clause": "rank-counts",
+      "conclusion": "The original interval rank is length minus the lower endpoint’s length. A cover deletes one entry, so indexing by length shifts the sequence without changing its entries.",
+      "definitions": "The universal finite set of permutations of the chosen length contributes each member once. The two pattern tests keep exactly those between the endpoints.",
+      "dependencies": "Finite enumeration and classical decidability support this count. An occurrence witness enters only through the membership predicate, so multiple occurrences have no effect on cardinality.",
+      "hypotheses": "Both containments are required in the correct direction. The later index bounds restrict all uses of the count to the endpoint lengths and the ranks between them.",
+      "nonvacuity": "The endpoints contribute by reflexivity. A witnessing occurrence of the lower endpoint can be extended by adding positions to attain any intervening length.",
+      "quantifiers": "For a fixed comparable pair, each relevant length has its own finite count over permutations of that length.",
+      "scope_and_credit": "Page thirty counts elements at each rank. Section Two on page five defines interval rank, and Vatter explicitly uses length to index the rank counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton interval the only peak is its unique length. A weakly monotone sequence may choose an appropriate endpoint.",
+      "clause": "peak-index",
+      "conclusion": "The inclusive inequalities keep the peak within the finite rank sequence and allow an endpoint or any rank within a maximum plateau.",
+      "definitions": "The peak index is a length rather than an interval-relative rank. The two indexing systems differ by the fixed lower endpoint length.",
+      "dependencies": "The peak is an existential natural number in the proposition. The target uses no peak-selection algorithm or previously established unimodality result.",
+      "hypotheses": "The lower length is nonnegative, so the integers in the displayed range are exactly the natural numbers admitted by the Lean bounds.",
+      "nonvacuity": "The peak range is inhabited because containment gives the length inequality. The comparisons still impose the mathematical condition for that choice.",
+      "quantifiers": "For each comparable endpoint pair there exists one peak index that serves both weak comparisons in the conjunction.",
+      "scope_and_credit": "The original page thirty defines rank-unimodality by a peak in the rank-size sequence. Vatter’s Section Two likewise describes a weak peak.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bounds include both the bottom and the peak. Comparing an index with itself is valid, and a peak at the bottom leaves only the reflexive comparison.",
+      "clause": "weak-increase",
+      "conclusion": "The first rank count is at most the second. The pairwise condition includes adjacent ranks and follows from the adjacent chain by transitivity.",
+      "definitions": "The compared values are the cardinalities of the corresponding ranks, using the same rankCount function before and after the peak.",
+      "dependencies": "The comparison uses the natural-number order and its transitivity. The upper peak bound from the same conjunction keeps both indices inside the interval.",
+      "hypotheses": "The hypotheses jointly impose lower length at most the first index, first index at most the second and second index at most the peak.",
+      "nonvacuity": "When the peak is above the bottom the clause includes adjacent ranks. Containment can realize successive lengths by adding positions to an occurrence.",
+      "quantifiers": "Every pair of indices from the lower endpoint through the selected peak is compared in index order.",
+      "scope_and_credit": "The ascending inequality matches the left side of the rank sequence displayed on page thirty of the original author manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The peak and top rank are included. A peak at the top imposes only a reflexive comparison on this segment, and equal counts are allowed throughout.",
+      "clause": "weak-decrease",
+      "conclusion": "The later count is at most the earlier count, expressing the weak descent shown in the source. Transitivity equates the pairwise and adjacent forms.",
+      "definitions": "Each rank value is the number of distinct interval elements of that length. Increasing the index moves toward the upper endpoint.",
+      "dependencies": "The comparisons use natural-number order and its transitivity. The peak bound and the shared count tie this segment to the first one.",
+      "hypotheses": "The bounds place the first index at or above the peak, the second at or above the first and the second at or below the upper length.",
+      "nonvacuity": "When the peak lies below the upper length this clause compares adjacent ranks as well as pairs farther apart.",
+      "quantifiers": "Every pair of indices from the selected peak through the upper endpoint is compared, using the same peak as for the ascending segment.",
+      "scope_and_credit": "The descending inequality matches the right side of the original page thirty rank sequence and keeps the positive direction of the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two empty endpoints give a one-entry sequence. An empty lower endpoint and a length-one upper endpoint give two counts equal to one.",
+      "clause": "empty-permutation",
+      "conclusion": "An interval from the empty permutation to a positive-length endpoint adds a first rank of size one to a sequence whose first rank already has size one. Prepending this equal count preserves and reflects weak unimodality.",
+      "definitions": "There is exactly one permutation of the empty index type and one permutation of length one. The empty permutation embeds in every upper endpoint.",
+      "dependencies": "The equivalence uses uniqueness of the empty and one-letter permutations and elementary facts about weakly unimodal finite sequences.",
+      "hypotheses": "The same comparison hypothesis applies. An empty upper endpoint forces an empty lower endpoint, and a positive-length upper endpoint contains the unique one-letter pattern.",
+      "nonvacuity": "The new cases have inhabited intervals, and with positive upper endpoint their counts beyond length zero coincide with the interval from the one-letter permutation.",
+      "quantifiers": "The universal length variables range over all natural numbers, so the statement includes intervals with a length-zero lower endpoint.",
+      "scope_and_credit": "The original paper introduces its poset using positive lengths. Vatter includes rank zero, and the equal first two counts show that the convention preserves the conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4ebb81ac5d4095d5f1d98a8c78a6d9d684f32297f30cbbc732fe61a30e144fd7",
+  "repository": "lean4human/L4H-20261212-033653-6CD3-PermutationPatternIntervalsAreRankUnimodal",
+  "reviewer_operation": "site-review-odFBgVMdFnkZu41t3UF4T2dyL3Y3hd579xhi-Sapeb4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The author manuscript introduces ordinary containment and the positive-length poset, defines interval rank in Section Two, states the weak rank-size chain and the upper-length-eight computation, and asserts the unrestricted conjecture in Section Nine on page thirty. Vatter’s second version identifies the same conjecture and uses length indices starting at zero for principal downsets. The added rank-zero convention preserves and reflects this universal statement by the two initial unit counts. The anchored clauses cover every endpoint, the comparability hypothesis, interval membership and cardinality, the bounded peak and both inequality directions.",
+  "source_digest": "2ad139a2e8827a7bf3f7b5e69342713c4832a3a97fcd12c7088e303222810aee",
+  "target_id": "proposition"
+}

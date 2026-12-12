@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $\\alpha\\le\\beta$ if some subsequence of $\\beta$ has the same relative order as $\\alpha$. The chosen positions must be strictly increasing and may have gaps.",
+      "id": "pattern-containment",
+      "lean_fragment": "      ∃ positions : Fin m ↪o Fin n,\n        ∀ i j : Fin m, σ i < σ j ↔ π (positions i) < π (positions j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any two finite permutations $\\sigma$ and $\\pi$ with $\\sigma\\le\\pi$, let",
+      "id": "every-closed-interval",
+      "lean_fragment": "    ∀ (m n : ℕ) (σ : Equiv.Perm (Fin m)) (π : Equiv.Perm (Fin n)),\n      containsPattern σ π →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_k=\\#\\{\\tau\\in[\\sigma,\\pi]: |\\tau|=k\\},\n\\qquad |\\sigma|\\le k\\le |\\pi|.\n$$\nEach distinct permutation in the interval contributes once.",
+      "id": "rank-counts",
+      "lean_fragment": "        let rankCount (k : ℕ) : ℕ :=\n          (Finset.univ.filter fun τ : Equiv.Perm (Fin k) =>\n            containsPattern σ τ ∧ containsPattern τ π).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that there is an integer $p$ with $|\\sigma|\\le p\\le |\\pi|$ such that",
+      "id": "peak-index",
+      "lean_fragment": "        ∃ peak : ℕ, m ≤ peak ∧ peak ≤ n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_{|\\sigma|}\\le\\cdots\\le a_p\\ge\\cdots\\ge a_{|\\pi|}.",
+      "id": "weak-increase",
+      "lean_fragment": "          (∀ i j : ℕ, m ≤ i → i ≤ j → j ≤ peak → rankCount i ≤ rankCount j) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_{|\\sigma|}\\le\\cdots\\le a_p\\ge\\cdots\\ge a_{|\\pi|}.",
+      "id": "weak-decrease",
+      "lean_fragment": "          (∀ i j : ℕ, peak ≤ i → i ≤ j → j ≤ n → rankCount j ≤ rankCount i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty permutation is allowed, as in Vatter’s convention.",
+      "id": "empty-permutation",
+      "lean_fragment": "    ∀ (m n : ℕ) (σ : Equiv.Perm (Fin m)) (π : Equiv.Perm (Fin n)),",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-414444e19ec61f2f874ef65511ba416c1ec045f7",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition quantifies over every comparable pair in ordinary pattern order. It counts distinct intermediate permutations at each length and asks for a single peak index satisfying both weak comparisons.",
+      "credit": "Peter R. W. McNamara and Einar Steingrímsson posed the general conjecture in their 2015 paper. Vincent Vatter restated it and discusses the consecutive-pattern theorem of Sergi Elizalde and McNamara. Bruce E. Sagan proved a result for compositions in componentwise order, which Vatter used for the monotone-parts case. Michael Albert and Vatter performed the bounded check reported for the composition conjecture.",
+      "motivation": "Pattern containment organizes finite permutations into a ranked partial order. Counting the distinct elements of each rank asks whether every closed interval exhibits a weak rise to a maximum followed by a weak fall.",
+      "statement": "For any two finite permutations $\\sigma$ and $\\pi$ with $\\sigma\\le\\pi$, let\n$$\na_k=\\#\\{\\tau\\in[\\sigma,\\pi]: |\\tau|=k\\},\n\\qquad |\\sigma|\\le k\\le |\\pi|.\n$$\nEach distinct permutation in the interval contributes once. The conjecture asserts that there is an integer $p$ with $|\\sigma|\\le p\\le |\\pi|$ such that\n$$\na_{|\\sigma|}\\le\\cdots\\le a_p\\ge\\cdots\\ge a_{|\\pi|}.\n$$",
+      "title": "McNamara and Steingrímsson’s rank-unimodality conjecture for permutation pattern intervals"
+    },
+    "zh": {
+      "contribution": "Lean 命题量化任意一对可比较的置换，按长度统计闭区间中不同的中间置换，并要求同一个峰位同时满足两段弱不等式。",
+      "credit": "彼得·麦克纳马拉与埃纳尔·斯泰因格里姆松在二零一五年的论文中提出一般猜想。文森特·瓦特重述此题，并介绍塞尔吉·埃利萨尔德与麦克纳马拉对连续模式偏序的定理。布鲁斯·萨根证明逐分量序下的整数组合结论，瓦特据此推出部件单调的情形。迈克尔·阿尔伯特与瓦特在论文中报告了整数组合猜想的有限范围核验。",
+      "motivation": "普通模式包含关系把有限置换组织成有秩偏序。按秩数出每个闭区间中的不同置换，就能问这些个数是否总能先弱增到最大值，再弱减。",
+      "statement": "任取满足 $\\sigma\\le\\pi$ 的有限置换 $\\sigma$ 与 $\\pi$，令\n$$\na_k=\\#\\{\\tau\\in[\\sigma,\\pi]: |\\tau|=k\\},\n\\qquad |\\sigma|\\le k\\le |\\pi|.\n$$\n区间中每个不同的置换只计一次。猜想断言存在整数 $p$，满足 $|\\sigma|\\le p\\le |\\pi|$，使得\n$$\na_{|\\sigma|}\\le\\cdots\\le a_p\\ge\\cdots\\ge a_{|\\pi|}.\n$$",
+      "title": "McNamara 与 Steingrímsson 的置换模式区间秩单峰猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-033653-6CD3-PermutationPatternIntervalsAreRankUnimodal",
+  "review_scope": {
+    "boundary_cases": "Equal endpoints yield a singleton. For a positive-length upper endpoint, the rank-zero convention prepends one entry of size one to the sequence that starts at the one-letter permutation, whose first rank also has size one. An empty upper endpoint gives a singleton.",
+    "correspondence": {
+      "conclusion": "Each interval admits a peak between its endpoint lengths. Its rank sizes weakly increase through the peak and weakly decrease from the same peak to the upper endpoint.",
+      "correspondence": "Finite-index bijections encode the permutations, order embeddings encode occurrences, filtered finite cardinality encodes rank size, and the two bounded comparisons encode the two parts of the source chain.",
+      "definitions": "Use ordinary subsequence pattern containment and closed intervals. A rank size counts distinct intermediate permutations of one length. A cover changes length by one, making length an index shifted from the relative rank.",
+      "hypotheses": "All finite endpoint permutations are permitted, subject to pattern containment from the lower endpoint to the upper endpoint. Positions increase strictly and may have gaps.",
+      "reviewer": "site-review-odFBgVMdFnkZu41t3UF4T2dyL3Y3hd579xhi-Sapeb4",
+      "scope": "The target is the positive statement for all ordinary pattern intervals. The original upper-length computation and the adjacent literature on principal downsets, consecutive patterns and compositions have narrower mathematical scope.",
+      "source_statement": "The archived 2015 author manuscript, Section Nine, Conjecture Nine dot Four on page thirty, asserts rank-unimodality of every interval in the permutation pattern poset. Vatter restates it on page four of the second arXiv version."
+    },
+    "dependencies": "The proposition imports Mathlib and uses finite permutations, finite counting, order embeddings and classical decidability of containment. The literature cited in the review establishes provenance and related cases. Lean elaboration is pending on the server.",
+    "domains": "Both lengths are natural numbers. Each finite permutation is taken in standard form on its ordered index set. The integer peak in the prose is nonnegative by its length bounds.",
+    "nonvacuity": "Reflexive containment supplies equal endpoints, and every one-letter permutation lies below each positive-length permutation. A single occurrence of the lower pattern extends to all intermediate lengths by adding host positions.",
+    "preparer": "site-publication-414444e19ec61f2f874ef65511ba416c1ec045f7",
+    "reviewer": "site-review-odFBgVMdFnkZu41t3UF4T2dyL3Y3hd579xhi-Sapeb4",
+    "source_sha256": "2ad139a2e8827a7bf3f7b5e69342713c4832a3a97fcd12c7088e303222810aee",
+    "target_digest": "7052188d298e4626d1eb2b0db4e8925c205772d8a2cfa18848aea2ac4b9c3ccd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter R. W. McNamara",
+      "Einar Steingrímsson"
+    ],
+    "locator": "McNamara and Steingrímsson, Conjecture Nine dot Four. Vatter’s second version, page four, Conjecture Two dot Two.",
+    "path": "README.md",
+    "prior_credit": "McNamara and Steingrímsson posed the general interval conjecture. Vatter restated it and reports Elizalde and McNamara’s result for the consecutive pattern poset. Vatter uses Sagan’s componentwise-order theorem to prove rank-unimodality of principal downsets of monotone-part compositions in subword order and of the corresponding layered permutations. Vatter reports that Albert and Vatter checked the composition downset conjecture for all compositions of length at most thirty-four.",
+    "revision": "414444e19ec61f2f874ef65511ba416c1ec045f7",
+    "sha256": "2ad139a2e8827a7bf3f7b5e69342713c4832a3a97fcd12c7088e303222810aee"
+  },
+  "source_digest": "2ad139a2e8827a7bf3f7b5e69342713c4832a3a97fcd12c7088e303222810aee",
+  "sources": {
+    "README.md": {
+      "sha256": "2ad139a2e8827a7bf3f7b5e69342713c4832a3a97fcd12c7088e303222810aee"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    let containsPattern {m n : ℕ} (σ : Equiv.Perm (Fin m))\n        (π : Equiv.Perm (Fin n)) : Prop :=\n      ∃ positions : Fin m ↪o Fin n,\n        ∀ i j : Fin m, σ i < σ j ↔ π (positions i) < π (positions j)\n    ∀ (m n : ℕ) (σ : Equiv.Perm (Fin m)) (π : Equiv.Perm (Fin n)),\n      containsPattern σ π →\n        let rankCount (k : ℕ) : ℕ :=\n          (Finset.univ.filter fun τ : Equiv.Perm (Fin k) =>\n            containsPattern σ τ ∧ containsPattern τ π).card\n        ∃ peak : ℕ, m ≤ peak ∧ peak ≤ n ∧\n          (∀ i j : ℕ, m ≤ i → i ≤ j → j ≤ peak → rankCount i ≤ rankCount j) ∧\n          (∀ i j : ℕ, peak ≤ i → i ≤ j → j ≤ n → rankCount j ≤ rankCount i)\n",
+    "state": "preparing",
+    "target_digest": "7052188d298e4626d1eb2b0db4e8925c205772d8a2cfa18848aea2ac4b9c3ccd"
+  },
+  "target_id": "proposition"
+}
