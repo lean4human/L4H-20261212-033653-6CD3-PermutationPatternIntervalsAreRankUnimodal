@@ -33,10 +33,13 @@ private theorem rank_count_eq {m n : ℕ} (a : Equiv.Perm (Fin m)) (b : Equiv.Pe
   intro τ
   simp [allowed, pattern_iff]
 
-theorem wishpool_disproof : ¬ wishpool_target_prop := by
+private theorem refute_at_interval {m n d : ℕ}
+    (a : Equiv.Perm (Fin m)) (b : Equiv.Perm (Fin n))
+    (hab : ClassicalPattern a b) (hd : n-m = d)
+    (hbad : ¬ IsRankUnimodal (intervalRankCard a b) d) : ¬ wishpool_target_prop := by
   intro h
-  apply mcnamaraSteingrimsson_interval_rank_unimodality_false
-  intro m n a b hab
+  apply hbad
+  rw [← hd]
   have hlo : pattern a b := (pattern_iff a b).mpr hab
   obtain ⟨peak, hmpeak, hpeakn, hinc, hdec⟩ := h m n a b hlo
   refine ⟨peak - m, by omega, ?_, ?_⟩
@@ -50,3 +53,11 @@ theorem wishpool_disproof : ¬ wishpool_target_prop := by
     have h := hdec (m + i) (m + (i + 1)) (by omega) (by omega) (by omega)
     unfold absoluteRankCount pattern
     convert h using 4
+
+private theorem length_difference {m n : ℕ} (hm : m = 109051) (hn : n = 109118) :
+    n-m = 67 := (congrArg₂ Nat.sub hn hm).trans (show 109118-109051=67 from rfl)
+
+theorem wishpool_disproof : ¬ wishpool_target_prop :=
+  refute_at_interval writtenSigma writtenTau writtenInterval_not_rankUnimodal.1
+    (length_difference written_repeated_endpoint_sizes.1 written_repeated_endpoint_sizes.2)
+    writtenInterval_not_rankUnimodal.2.2.2.2
